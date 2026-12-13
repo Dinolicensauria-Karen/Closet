@@ -1,3 +1,5 @@
 # Permite que Google y otros buscadores encuentren CLOSET
 User-agent: *
 Allow: /
+
+Sitemap: https://www.closetdaily.com.mx/sitemap.xml
