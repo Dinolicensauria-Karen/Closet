@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLOSET — Tu Guardarropa Digital Inteligente</title>
+    <meta name="description" content="CLOSET: digitaliza tu ropa con fotos reales, organízala por tops, bottoms y calzado, y crea outfits en segundos.">
+    <meta name="theme-color" content="#C6DEF1">
+    <!-- Vista previa al compartir el enlace (WhatsApp, Facebook, etc.) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="CLOSET — Tu Guardarropa Digital Inteligente">
+    <meta property="og:description" content="Organiza tus prendas y crea outfits sin esfuerzo.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=1200&q=80">
+    <!-- Icono de la pestaña -->
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+    <script src="js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="css/closet.css">
+</head>
+<body data-page="inicio" class="bg-pastel-cream text-slate-800 font-sans antialiased selection:bg-pastel-blue selection:text-navy-logo">
+
+    <!-- Barra superior: se genera desde js/closet.js (igual en todas las páginas) -->
+    <div id="site-header"></div>
+
+    <!-- ==========================================
+         2. SECCIÓN HERO EN DEGRADADO MAMEY PASTEL
+    =========================================== -->
+    <section id="inicio" class="bg-gradient-to-br from-pastel-mamey-light via-pastel-mamey/70 to-pastel-mamey rounded-b-[2.75rem] py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 border-b border-pastel-mamey">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            
+            <!-- Columna Izquierda: Editorial -->
+            <div class="lg:col-span-6 space-y-6">
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pastel-blue text-navy-logo text-xs font-bold uppercase tracking-wider shadow-xs">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                    Tu guardarropa digital inteligente
+                </span>
+
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-navy-logo leading-[1.08]">
+                    Organiza tus prendas y crea outfits sin esfuerzo.
+                </h1>
+
+                <p class="text-base sm:text-lg text-muted-slate leading-relaxed max-w-xl">
+                    Digitaliza tu ropa con fotografías reales, sube prendas individuales desde tu cámara o galería y combina tus looks favoritos en segundos.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                    <button type="button" onclick="openUploadModal()" class="px-6 py-3.5 rounded-full bg-navy-logo hover:bg-navy-soft text-white text-sm font-semibold shadow-md hover:-translate-y-0.5 transition-all inline-flex items-center gap-2 cursor-pointer">
+                        <i data-lucide="camera" class="w-4 h-4"></i>
+                        <span>Subir prenda</span>
+                    </button>
+                    <button type="button" onclick="location.href='combinador.html'" class="px-6 py-3.5 rounded-full bg-white hover:bg-pastel-blue text-navy-logo text-sm font-bold border border-navy-logo/15 shadow-xs hover:-translate-y-0.5 transition-all inline-flex items-center gap-2 cursor-pointer">
+                        <span>Probar combinador</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Columna Derecha: Catálogo Interactivo "Mi Clóset" -->
+            <div id="hero-closet-card" class="lg:col-span-6 bg-white rounded-3xl p-5 sm:p-6 shadow-xl shadow-navy-logo/10 border-2 border-pastel-blue/80 transition-all">
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-border-soft">
+                    <div class="flex items-center gap-2.5">
+                        <h2 class="font-serif text-2xl font-bold text-navy-logo">Mi Clóset</h2>
+                        <span id="wardrobe-total-badge" class="px-3 py-1 rounded-full bg-pastel-mamey text-navy-logo text-xs font-bold">10 prendas</span>
+                    </div>
+
+                    <!-- Pestañas de filtro -->
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                        <button type="button" onclick="filterHeroWardrobe('all', this)" class="hero-tab px-3 py-1 rounded-full bg-pastel-blue text-navy-logo text-xs font-bold transition-colors cursor-pointer">Todo</button>
+                        <button type="button" onclick="filterHeroWardrobe('top', this)" class="hero-tab px-3 py-1 rounded-full bg-pastel-mamey-light text-navy-logo text-xs font-bold transition-colors cursor-pointer">Tops</button>
+                        <button type="button" onclick="filterHeroWardrobe('bottom', this)" class="hero-tab px-3 py-1 rounded-full bg-pastel-mamey-light text-navy-logo text-xs font-bold transition-colors cursor-pointer">Bottoms</button>
+                        <button type="button" onclick="filterHeroWardrobe('shoes', this)" class="hero-tab px-3 py-1 rounded-full bg-pastel-mamey-light text-navy-logo text-xs font-bold transition-colors cursor-pointer">Calzado</button>
+                    </div>
+                </div>
+
+                <!-- Cuadrícula dinámica de prendas reales -->
+                <div id="hero-wardrobe-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 h-[340px] content-start overflow-y-auto pr-1">
+                    <!-- Inyectado por JS -->
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-border-soft flex items-center justify-between text-xs text-muted-slate">
+                    <span id="hero-selection-status">Haz clic en una prenda para verla a detalle con zoom.</span>
+                    <button type="button" onclick="openUploadModal()" class="font-bold text-navy-logo hover:underline cursor-pointer shrink-0">+ Añadir</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==========================================
+         3. SECCIÓN EQUILIBRADA EN UNA SOLA FILA: ¿CÓMO FUNCIONA CLOSET?
+    =========================================== -->
+    <section id="como-funciona" class="pt-12 sm:pt-16 pb-4 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto bg-white rounded-[26px] p-6 sm:p-9 border-2 border-pastel-blue shadow-lg shadow-navy-logo/5">
+            
+            <!-- Encabezado de la sección -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b border-border-soft">
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy-logo">¿Cómo funciona CLOSET?</h2>
+                <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-pastel-mamey text-navy-logo text-xs sm:text-sm font-bold">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                    3 pasos simples
+                </span>
+            </div>
+
+            <!-- 3 tarjetas lado a lado en una misma fila horizontal -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+                
+                <!-- Paso 1 -->
+                <button type="button" onclick="openUploadModal()" class="group text-left bg-pastel-cream hover:bg-pastel-mamey-light rounded-2xl p-6 border-[1.5px] border-border-soft hover:border-pastel-blue shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between gap-4 cursor-pointer focus:outline-none focus:ring-2 focus:ring-pastel-blue">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-full bg-pastel-blue text-navy-logo font-bold text-base flex items-center justify-center shrink-0">
+                            1
+                        </div>
+                        <strong class="font-serif text-xl sm:text-2xl font-bold text-navy-logo leading-tight">Sube tus prendas</strong>
+                    </div>
+                    <p class="text-sm text-muted-slate leading-relaxed">
+                        Toma una foto con tu cámara o elige imágenes reales desde tu galería en segundos.
+                    </p>
+                    <span class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-navy-logo group-hover:translate-x-1 transition-transform pt-1">
+                        Subir prenda <span aria-hidden="true">→</span>
+                    </span>
+                </button>
+
+                <!-- Paso 2 -->
+                <button type="button" onclick="focusHeroCatalog()" class="group text-left bg-pastel-cream hover:bg-pastel-mamey-light rounded-2xl p-6 border-[1.5px] border-border-soft hover:border-pastel-blue shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between gap-4 cursor-pointer focus:outline-none focus:ring-2 focus:ring-pastel-blue">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-full bg-pastel-mamey text-navy-logo font-bold text-base flex items-center justify-center shrink-0">
+                            2
+                        </div>
+                        <strong class="font-serif text-xl sm:text-2xl font-bold text-navy-logo leading-tight">Clasifica y organiza</strong>
+                    </div>
+                    <p class="text-sm text-muted-slate leading-relaxed">
+                        Ordena tu ropa por tops, bottoms y calzado para visualizar todo lo que tienes.
+                    </p>
+                    <span class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-navy-logo group-hover:translate-x-1 transition-transform pt-1">
+                        Ver catálogo <span aria-hidden="true">→</span>
+                    </span>
+                </button>
+
+                <!-- Paso 3 -->
+                <button type="button" onclick="location.href='combinador.html'" class="group text-left bg-pastel-cream hover:bg-pastel-mamey-light rounded-2xl p-6 border-[1.5px] border-border-soft hover:border-pastel-blue shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between gap-4 cursor-pointer focus:outline-none focus:ring-2 focus:ring-pastel-blue">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-full bg-pastel-blue text-navy-logo font-bold text-base flex items-center justify-center shrink-0">
+                            3
+                        </div>
+                        <strong class="font-serif text-xl sm:text-2xl font-bold text-navy-logo leading-tight">Combina y guarda</strong>
+                    </div>
+                    <p class="text-sm text-muted-slate leading-relaxed">
+                        Arma looks completos antes de vestirte y guárdalos en tus favoritos.
+                    </p>
+                    <span class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-navy-logo group-hover:translate-x-1 transition-transform pt-1">
+                        Ir al combinador <span aria-hidden="true">→</span>
+                    </span>
+                </button>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         4. TARJETAS-BOTÓN INTERACTIVAS (01, 02, 03)
+    =========================================== -->
+    <section id="funciones" class="pt-12 sm:pt-16 pb-10 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-navy-logo mb-3">Todo tu armario en un mismo lugar</h2>
+                <p class="text-sm sm:text-base text-muted-slate">Selecciona cualquiera de nuestras herramientas interactivas para digitalizar, combinar o revisar tus looks guardados.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                
+                <!-- Tarjeta 01: Captura con tu cámara -->
+                <button type="button" onclick="openUploadModal()" class="group text-left bg-white rounded-3xl p-7 shadow-md hover:shadow-xl border border-border-soft border-t-[6px] border-t-pastel-mamey hover:-translate-y-1.5 transition-all duration-200 flex flex-col justify-between cursor-pointer focus:outline-none focus:ring-2 focus:ring-pastel-blue">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-pastel-mamey-light group-hover:bg-pastel-mamey text-navy-logo flex items-center justify-center mb-5 transition-colors">
+                            <i data-lucide="camera" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-navy-logo mb-2.5">Captura con tu cámara</h3>
+                        <p class="text-sm text-muted-slate leading-relaxed mb-6">
+                            Toma una foto rápida con tu dispositivo o sube imágenes reales de tus prendas. Organiza cada pieza al instante por color y categoría.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-border-soft flex items-center justify-between w-full">
+                        <span class="text-xs font-bold text-navy-logo group-hover:underline">Móvil y computadora →</span>
+                        <span class="px-3 py-1 rounded-full bg-pastel-mamey-light text-navy-logo text-xs font-bold">01</span>
+                    </div>
+                </button>
+
+                <!-- Tarjeta 02: Combinador de outfits -->
+                <button type="button" onclick="location.href='combinador.html'" class="group text-left bg-white rounded-3xl p-7 shadow-md hover:shadow-xl border border-border-soft border-t-[6px] border-t-pastel-blue hover:-translate-y-1.5 transition-all duration-200 flex flex-col justify-between cursor-pointer focus:outline-none focus:ring-2 focus:ring-pastel-blue">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-pastel-blue/50 group-hover:bg-pastel-blue text-navy-logo flex items-center justify-center mb-5 transition-colors">
+                            <i data-lucide="layers" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-navy-logo mb-2.5">Combinador de outfits</h3>
+                        <p class="text-sm text-muted-slate leading-relaxed mb-6">
+                            Mezcla partes superiores, inferiores y calzado con fotografías reales antes de vestirte. Guarda tus looks favoritos sin desordenar tus cajones.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-border-soft flex items-center justify-between w-full">
+                        <span class="text-xs font-bold text-navy-logo group-hover:underline">Vista previa en vivo →</span>
+                        <span class="px-3 py-1 rounded-full bg-pastel-blue/60 text-navy-logo text-xs font-bold">02</span>
+                    </div>
+                </button>
+
+                <!-- Tarjeta 03: Mis outfits favoritos -->
+                <button type="button" onclick="location.href='favoritos.html'" class="group text-left bg-white rounded-3xl p-7 shadow-md hover:shadow-xl border border-border-soft border-t-[6px] border-t-pastel-mamey hover:-translate-y-1.5 transition-all duration-200 flex flex-col justify-between cursor-pointer focus:outline-none focus:ring-2 focus:ring-pastel-blue">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-pastel-mamey-light group-hover:bg-pastel-mamey text-navy-logo flex items-center justify-center mb-5 transition-colors">
+                            <i data-lucide="heart" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-navy-logo mb-2.5">Mis outfits favoritos</h3>
+                        <p class="text-sm text-muted-slate leading-relaxed mb-6">
+                            Todos los looks que guardas en el combinador quedan en tu colección personal: ponles nombre, revísalos y vuelve a probarlos cuando quieras.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-border-soft flex items-center justify-between w-full">
+                        <span class="text-xs font-bold text-navy-logo group-hover:underline">Ver <span data-outfit-count>2</span> looks favoritos →</span>
+                        <span class="px-3 py-1 rounded-full bg-pastel-mamey-light text-navy-logo text-xs font-bold">03</span>
+                    </div>
+                </button>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Pie de página: se genera desde js/closet.js -->
+    <div id="site-footer"></div>
+
+    <script src="js/closet.js"></script>
+</body>
+</html>

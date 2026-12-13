@@ -1,0 +1,3 @@
+# Permite que Google y otros buscadores encuentren CLOSET
+User-agent: *
+Allow: /

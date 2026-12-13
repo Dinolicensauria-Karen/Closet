@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Política de Cookies — CLOSET</title>
+    <meta name="description" content="Qué cookies y almacenamiento local usa CLOSET y cómo puedes configurarlos.">
+    <meta name="theme-color" content="#C6DEF1">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+    <script src="js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="css/closet.css">
+</head>
+<body data-page="cookies" class="bg-pastel-cream text-slate-800 font-sans antialiased selection:bg-pastel-blue selection:text-navy-logo">
+
+    <div id="site-header"></div>
+
+    <section class="bg-gradient-to-br from-pastel-blue-light via-pastel-blue/70 to-pastel-blue rounded-b-[2.75rem] pt-10 pb-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto space-y-3">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pastel-mamey text-navy-logo text-xs font-bold uppercase tracking-wider">
+                <i data-lucide="cookie" class="w-3.5 h-3.5"></i> Información legal
+            </span>
+            <h1 class="font-serif text-4xl sm:text-5xl font-bold text-navy-logo leading-[1.08]">Política de Cookies</h1>
+            <p class="text-sm text-muted-slate">Última actualización: <span data-legal="actualizado"></span></p>
+        </div>
+    </section>
+
+    <main class="px-4 sm:px-6 lg:px-8 pt-8 pb-20">
+        <article class="legal max-w-3xl mx-auto bg-white rounded-3xl border border-border-soft shadow-md p-6 sm:p-10">
+
+            <h2 style="margin-top:0">¿Qué son las cookies?</h2>
+            <p>Las cookies son pequeños archivos que un sitio web guarda en tu navegador. El <strong>almacenamiento local</strong> (localStorage) es una tecnología similar que permite guardar información en tu dispositivo. En esta política llamamos “cookies” a ambas.</p>
+
+            <h2>¿Qué cookies usa CLOSET?</h2>
+            <h3>Necesarias (siempre activas)</h3>
+            <p>Son imprescindibles para que el sitio funcione y no pueden desactivarse desde CLOSET.</p>
+            <table>
+                <thead><tr><th>Nombre</th><th>Para qué sirve</th><th>Duración</th></tr></thead>
+                <tbody>
+                    <tr><td>closet.wardrobe.v1</td><td>Guarda las prendas de tu clóset en tu dispositivo.</td><td>Hasta que la borres</td></tr>
+                    <tr><td>closet.outfits.v1</td><td>Guarda tus outfits favoritos.</td><td>Hasta que la borres</td></tr>
+                    <tr><td>closet.current.v1</td><td>Recuerda el outfit que tienes en el combinador.</td><td>Hasta que la borres</td></tr>
+                    <tr><td>closet.cookies.v1</td><td>Recuerda tu elección en el aviso de cookies.</td><td>Hasta que la borres</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Analíticas (opcionales)</h3>
+            <p>Servirían para conocer de forma agregada cómo se usa el sitio y mejorarlo. <strong>Actualmente CLOSET no utiliza cookies analíticas.</strong> Si en el futuro las incorporamos, solo se activarán si das tu consentimiento y actualizaremos esta tabla.</p>
+
+            <h3>De terceros</h3>
+            <p>Para mostrar tipografías, iconos y fotografías de ejemplo, el sitio carga archivos de Google Fonts, unpkg, Tailwind CDN y Unsplash. Estos servicios reciben tu dirección IP para entregarte los archivos y se rigen por sus propias políticas de privacidad. CLOSET no les permite instalar cookies publicitarias.</p>
+
+            <h2>¿Cómo cambiar tu elección?</h2>
+            <p>Puedes cambiar tus preferencias en cualquier momento:</p>
+            <p><button type="button" onclick="openCookieSettings()" class="px-5 py-2.5 rounded-full bg-navy-logo hover:bg-navy-soft text-white text-sm font-semibold shadow-md transition-colors cursor-pointer">Configurar cookies</button></p>
+            <p>También puedes borrar las cookies y el almacenamiento local desde la configuración de tu navegador. Ten en cuenta que, si borras las cookies necesarias, se eliminarán las prendas y los outfits guardados en ese dispositivo.</p>
+
+            <h2>Más información</h2>
+            <p>Para saber cómo tratamos tus datos personales consulta nuestro <a href="privacidad.html">Aviso de Privacidad</a>. Si tienes dudas, escríbenos a <a data-legal="email" data-legal-mailto></a>.</p>
+        </article>
+    </main>
+
+    <div id="site-footer"></div>
+
+    <script src="js/closet.js"></script>
+</body>
+</html>

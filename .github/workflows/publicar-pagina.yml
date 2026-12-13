@@ -1,0 +1,39 @@
+# Publica automáticamente la carpeta "sitio" en GitHub Pages
+# cada vez que subes cambios a la rama main desde GitHub Desktop.
+name: Publicar página en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # permite publicar a mano desde la pestaña "Actions"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Preparar GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Empaquetar la carpeta sitio
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: sitio
+
+      - name: Publicar
+        id: deployment
+        uses: actions/deploy-pages@v4

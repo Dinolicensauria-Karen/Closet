@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Combinador de outfits — CLOSET</title>
+    <meta name="description" content="Combina tus tops, bottoms y calzado con fotos reales y guarda tus looks favoritos en CLOSET.">
+    <meta name="theme-color" content="#C6DEF1">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Combinador de outfits — CLOSET">
+    <meta property="og:description" content="Arma tu próximo look antes de vestirte.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=1200&q=80">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+    <script src="js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="css/closet.css">
+</head>
+<body data-page="combinador" class="bg-pastel-cream text-slate-800 font-sans antialiased selection:bg-pastel-blue selection:text-navy-logo">
+
+    <div id="site-header"></div>
+
+    <!-- ==========================================
+         ENCABEZADO DE LA PÁGINA
+    =========================================== -->
+    <section class="bg-gradient-to-br from-pastel-mamey-light via-pastel-mamey/70 to-pastel-mamey rounded-b-[2.75rem] pt-10 pb-12 sm:pt-12 sm:pb-14 px-4 sm:px-6 lg:px-8 border-b border-pastel-mamey">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-end md:justify-between gap-5">
+            <div class="space-y-3 max-w-2xl">
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pastel-blue text-navy-logo text-xs font-bold uppercase tracking-wider">
+                    <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+                    Estudio de estilo
+                </span>
+                <h1 class="font-serif text-4xl sm:text-5xl font-bold text-navy-logo leading-[1.08]">Combinador de outfits</h1>
+                <p class="text-base text-muted-slate leading-relaxed">
+                    Mezcla tus prendas con las flechas, elige directo de tu clóset o deja que te sorprendamos. Cuando te guste un look, guárdalo en tus favoritos.
+                </p>
+            </div>
+            <a href="favoritos.html" class="self-start md:self-auto shrink-0 px-5 py-3 rounded-full bg-white hover:bg-pastel-blue text-navy-logo text-sm font-bold border border-navy-logo/15 shadow-sm transition-all inline-flex items-center gap-2">
+                <i data-lucide="heart" class="w-4 h-4"></i>
+                <span>Mis favoritos (<span data-outfit-count>0</span>)</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         COMBINADOR EN VIVO
+    =========================================== -->
+    <section id="combinador" class="pt-10 sm:pt-12 px-4 sm:px-6 lg:px-8">
+        <div id="combinador-card" class="max-w-7xl mx-auto bg-pastel-mamey-light rounded-[2.5rem] p-6 sm:p-10 lg:p-12 border-2 border-pastel-mamey shadow-lg shadow-navy-logo/5">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+                <!-- 3 espacios de prendas con flechas < > -->
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
+                    <!-- Superior -->
+                    <div class="bg-white rounded-2xl p-3.5 shadow-md border-2 border-pastel-blue flex flex-col justify-between">
+                        <div class="flex items-center justify-between bg-pastel-blue/60 px-2.5 py-1.5 rounded-xl mb-3">
+                            <button type="button" onclick="cycleSlot('top', -1)" class="w-6 h-6 rounded-full bg-white hover:bg-navy-logo hover:text-white text-navy-logo flex items-center justify-center transition-colors cursor-pointer" aria-label="Anterior top"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-navy-logo">Superior</span>
+                            <button type="button" onclick="cycleSlot('top', 1)" class="w-6 h-6 rounded-full bg-white hover:bg-navy-logo hover:text-white text-navy-logo flex items-center justify-center transition-colors cursor-pointer" aria-label="Siguiente top"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+                        </div>
+                        <div onclick="openZoomFromSlot('top')" title="Haz clic para ver en grande con zoom" class="group relative h-44 rounded-xl overflow-hidden bg-pastel-cream mb-3 cursor-zoom-in">
+                            <img id="slot-top-img" src="" alt="Parte superior" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-300">
+                            <span class="absolute bottom-2 right-2 w-7 h-7 rounded-full bg-white/90 text-navy-logo flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"><i data-lucide="zoom-in" class="w-3.5 h-3.5"></i></span>
+                        </div>
+                        <p id="slot-top-name" class="text-center text-sm font-bold text-navy-logo truncate">&nbsp;</p>
+                    </div>
+
+                    <!-- Inferior -->
+                    <div class="bg-white rounded-2xl p-3.5 shadow-md border-2 border-pastel-blue flex flex-col justify-between">
+                        <div class="flex items-center justify-between bg-pastel-blue/60 px-2.5 py-1.5 rounded-xl mb-3">
+                            <button type="button" onclick="cycleSlot('bottom', -1)" class="w-6 h-6 rounded-full bg-white hover:bg-navy-logo hover:text-white text-navy-logo flex items-center justify-center transition-colors cursor-pointer" aria-label="Anterior bottom"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-navy-logo">Inferior</span>
+                            <button type="button" onclick="cycleSlot('bottom', 1)" class="w-6 h-6 rounded-full bg-white hover:bg-navy-logo hover:text-white text-navy-logo flex items-center justify-center transition-colors cursor-pointer" aria-label="Siguiente bottom"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+                        </div>
+                        <div onclick="openZoomFromSlot('bottom')" title="Haz clic para ver en grande con zoom" class="group relative h-44 rounded-xl overflow-hidden bg-pastel-cream mb-3 cursor-zoom-in">
+                            <img id="slot-bottom-img" src="" alt="Parte inferior" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-300">
+                            <span class="absolute bottom-2 right-2 w-7 h-7 rounded-full bg-white/90 text-navy-logo flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"><i data-lucide="zoom-in" class="w-3.5 h-3.5"></i></span>
+                        </div>
+                        <p id="slot-bottom-name" class="text-center text-sm font-bold text-navy-logo truncate">&nbsp;</p>
+                    </div>
+
+                    <!-- Calzado -->
+                    <div class="bg-white rounded-2xl p-3.5 shadow-md border-2 border-pastel-blue flex flex-col justify-between">
+                        <div class="flex items-center justify-between bg-pastel-blue/60 px-2.5 py-1.5 rounded-xl mb-3">
+                            <button type="button" onclick="cycleSlot('shoes', -1)" class="w-6 h-6 rounded-full bg-white hover:bg-navy-logo hover:text-white text-navy-logo flex items-center justify-center transition-colors cursor-pointer" aria-label="Anterior calzado"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-navy-logo">Calzado</span>
+                            <button type="button" onclick="cycleSlot('shoes', 1)" class="w-6 h-6 rounded-full bg-white hover:bg-navy-logo hover:text-white text-navy-logo flex items-center justify-center transition-colors cursor-pointer" aria-label="Siguiente calzado"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+                        </div>
+                        <div onclick="openZoomFromSlot('shoes')" title="Haz clic para ver en grande con zoom" class="group relative h-44 rounded-xl overflow-hidden bg-pastel-cream mb-3 cursor-zoom-in">
+                            <img id="slot-shoes-img" src="" alt="Calzado" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-300">
+                            <span class="absolute bottom-2 right-2 w-7 h-7 rounded-full bg-white/90 text-navy-logo flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"><i data-lucide="zoom-in" class="w-3.5 h-3.5"></i></span>
+                        </div>
+                        <p id="slot-shoes-name" class="text-center text-sm font-bold text-navy-logo truncate">&nbsp;</p>
+                    </div>
+                </div>
+
+                <!-- Panel de controles -->
+                <div class="lg:col-span-5 bg-white rounded-3xl p-7 sm:p-8 shadow-md border border-border-soft">
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-logo mb-3">Prueba tu próximo look</h2>
+                    <p class="text-sm text-muted-slate leading-relaxed mb-5">
+                        Usa las flechas en cada prenda o genera combinaciones aleatorias. Ponle nombre a tu look y guárdalo en tus favoritos.
+                    </p>
+
+                    <label for="outfit-name-input" class="block text-xs font-bold text-navy-logo mb-1.5">Nombre del outfit (opcional)</label>
+                    <input id="outfit-name-input" type="text" maxlength="50" placeholder="Ej. Cena de viernes" class="w-full px-4 py-3 mb-4 rounded-xl bg-pastel-cream border-2 border-pastel-blue/70 text-sm focus:outline-none focus:border-navy-logo">
+
+                    <div class="flex flex-wrap gap-3">
+                        <button type="button" onclick="randomizeOutfit()" class="flex-1 min-w-[170px] py-3.5 px-5 rounded-full bg-navy-logo hover:bg-navy-soft text-white text-xs sm:text-sm font-semibold shadow-md transition-all hover:-translate-y-0.5 inline-flex items-center justify-center gap-2 cursor-pointer">
+                            <span>🎲 Combinar aleatorio</span>
+                        </button>
+                        <button type="button" onclick="saveCurrentOutfit()" class="flex-1 min-w-[160px] py-3.5 px-5 rounded-full bg-pastel-mamey hover:bg-pastel-blue text-navy-logo text-xs sm:text-sm font-bold border border-navy-logo/15 transition-all hover:-translate-y-0.5 inline-flex items-center justify-center gap-2 cursor-pointer">
+                            <i data-lucide="heart" class="w-4 h-4"></i>
+                            <span>Guardar en favoritos</span>
+                        </button>
+                    </div>
+
+                    <div id="saved-outfit-banner" class="hidden mt-4 p-3 rounded-2xl bg-pastel-blue/70 text-navy-logo text-xs font-bold items-center justify-between gap-2">
+                        <span class="flex items-center gap-1.5">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i>
+                            ¡Outfit guardado en tus favoritos!
+                        </span>
+                        <a href="favoritos.html" class="underline hover:text-navy-soft">Ver mis favoritos</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         ELIGE DE TU CLÓSET
+    =========================================== -->
+    <section class="pt-10 pb-20 sm:pb-24 px-4 sm:px-6 lg:px-8">
+        <div id="hero-closet-card" class="max-w-7xl mx-auto bg-white rounded-3xl p-5 sm:p-7 shadow-xl shadow-navy-logo/10 border-2 border-pastel-blue/80">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-border-soft">
+                <div class="flex items-center gap-2.5">
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy-logo">Elige de tu clóset</h2>
+                    <span id="wardrobe-total-badge" class="px-3 py-1 rounded-full bg-pastel-mamey text-navy-logo text-xs font-bold">0 prendas</span>
+                </div>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                    <button type="button" onclick="filterHeroWardrobe('all', this)" class="hero-tab px-3 py-1 rounded-full bg-pastel-blue text-navy-logo text-xs font-bold transition-colors cursor-pointer">Todo</button>
+                    <button type="button" onclick="filterHeroWardrobe('top', this)" class="hero-tab px-3 py-1 rounded-full bg-pastel-mamey-light text-navy-logo text-xs font-bold transition-colors cursor-pointer">Tops</button>
+                    <button type="button" onclick="filterHeroWardrobe('bottom', this)" class="hero-tab px-3 py-1 rounded-full bg-pastel-mamey-light text-navy-logo text-xs font-bold transition-colors cursor-pointer">Bottoms</button>
+                    <button type="button" onclick="filterHeroWardrobe('shoes', this)" class="hero-tab px-3 py-1 rounded-full bg-pastel-mamey-light text-navy-logo text-xs font-bold transition-colors cursor-pointer">Calzado</button>
+                </div>
+            </div>
+
+            <div id="hero-wardrobe-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3"></div>
+
+            <div class="mt-4 pt-3 border-t border-border-soft flex items-center justify-between gap-3 text-xs text-muted-slate">
+                <span id="hero-selection-status">Toca una prenda para ponerla en el combinador.</span>
+                <button type="button" onclick="openUploadModal()" class="font-bold text-navy-logo hover:underline cursor-pointer shrink-0">+ Añadir prenda</button>
+            </div>
+        </div>
+    </section>
+
+    <div id="site-footer"></div>
+
+    <script src="js/closet.js"></script>
+</body>
+</html>

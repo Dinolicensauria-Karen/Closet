@@ -1,0 +1,10 @@
+# Archivos del sistema
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Configuración personal de Claude (no se publica)
+.claude/settings.local.json
+
+# Dependencias, por si algún día se agregan
+node_modules/
