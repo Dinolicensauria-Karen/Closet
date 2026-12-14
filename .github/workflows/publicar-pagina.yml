@@ -17,11 +17,9 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  publicar:
+  # 1) Empaqueta la carpeta "sitio"
+  empaquetar:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Descargar el código
         uses: actions/checkout@v4
@@ -34,6 +32,15 @@ jobs:
         with:
           path: sitio
 
+  # 2) La publica en tu dominio (en un paso aparte, como recomienda GitHub,
+  #    para que el paquete ya esté listo cuando se publique)
+  publicar:
+    needs: empaquetar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Publicar
         id: deployment
         uses: actions/deploy-pages@v4
