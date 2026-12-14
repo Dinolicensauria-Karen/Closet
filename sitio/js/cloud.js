@@ -23,6 +23,8 @@ window.CLOUD = CLOUD;
 function initCloud() {
     renderNewPasswordModal();
     if (!window.supabase) { renderAuthArea(); return; } // sin internet: modo invitado
+    // Si llegó desde un correo de invitación, al entrar le pedimos crear su contraseña
+    CLOUD.needsPassword = /type=invite/.test(window.location.hash);
     CLOUD.client = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
     CLOUD.client.auth.onAuthStateChange((event, session) => {
         // setTimeout evita llamar a Supabase dentro del propio aviso (recomendación oficial)
@@ -31,7 +33,10 @@ function initCloud() {
 }
 
 async function handleAuthChange(event, session) {
-    if (event === 'PASSWORD_RECOVERY') showModal('new-password-modal');
+    if (event === 'PASSWORD_RECOVERY' || (CLOUD.needsPassword && session)) {
+        CLOUD.needsPassword = false;
+        showModal('new-password-modal');
+    }
     if (event === 'SIGNED_OUT') { window.location.reload(); return; }
 
     const user = session ? session.user : null;
