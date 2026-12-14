@@ -71,8 +71,10 @@ let wardrobeData = loadJSON(STORAGE_KEYS.wardrobe, null) || JSON.parse(JSON.stri
 let savedOutfits = loadJSON(STORAGE_KEYS.outfits, null) || JSON.parse(JSON.stringify(DEFAULT_OUTFITS));
 let currentOutfit = loadJSON(STORAGE_KEYS.current, null) || { top: 't1', bottom: 'b1', shoes: 's1' };
 
-function saveWardrobe() { return saveJSON(STORAGE_KEYS.wardrobe, wardrobeData); }
-function saveOutfits() { return saveJSON(STORAGE_KEYS.outfits, savedOutfits); }
+// Con sesión iniciada los datos viven en Supabase (js/cloud.js), no en el navegador
+function isCloud() { return !!(window.CLOUD && CLOUD.user); }
+function saveWardrobe() { return isCloud() || saveJSON(STORAGE_KEYS.wardrobe, wardrobeData); }
+function saveOutfits() { return isCloud() || saveJSON(STORAGE_KEYS.outfits, savedOutfits); }
 function saveCurrent() { return saveJSON(STORAGE_KEYS.current, currentOutfit); }
 
 function findGarment(cat, id) {
@@ -122,8 +124,8 @@ const NAV_LINKS = [
 function navLinkHtml(link, mobile) {
     const active = link.page && link.page === PAGE && PAGE !== 'inicio';
     const base = mobile
-        ? 'shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors'
-        : 'inline-flex items-center gap-1.5 transition-opacity';
+        ? 'shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors'
+        : 'inline-flex items-center gap-1.5 whitespace-nowrap transition-opacity';
     const state = mobile
         ? (active ? 'bg-navy-logo text-white' : 'bg-white/70 text-navy-logo')
         : (active ? 'px-3.5 py-1.5 rounded-full bg-white text-navy-logo shadow-sm' : 'hover:opacity-70');
@@ -136,24 +138,24 @@ function renderSiteHeader() {
     if (!slot) return;
     slot.outerHTML = `
     <header class="sticky top-0 z-40 bg-pastel-blue/95 backdrop-blur-md border-b border-navy-logo/10 shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3 sm:gap-4">
             <a href="${HOME}#inicio" class="flex items-center cursor-pointer shrink-0" aria-label="CLOSET Inicio">
-                ${logoSvg('h-12')}
+                ${logoSvg('h-10 sm:h-12')}
             </a>
-            <nav class="hidden md:flex items-center gap-6 text-sm font-bold text-navy-logo">
+            <nav class="hidden lg:flex items-center gap-4 xl:gap-6 text-sm font-bold text-navy-logo">
                 ${NAV_LINKS.map(l => navLinkHtml(l, false)).join('')}
             </nav>
-            <div class="flex items-center gap-2.5 sm:gap-3">
-                <button type="button" onclick="openAuthModal('login')" class="px-4 py-2.5 rounded-full bg-pastel-mamey hover:bg-pastel-mamey-light text-navy-logo text-xs sm:text-sm font-bold border border-navy-logo/15 transition-all cursor-pointer">
-                    Iniciar sesión
+            <div id="auth-area" class="flex items-center gap-2 sm:gap-3 shrink-0">
+                <button type="button" onclick="openAuthModal('login')" class="whitespace-nowrap px-3.5 sm:px-4 py-2.5 rounded-full bg-pastel-mamey hover:bg-pastel-mamey-light text-navy-logo text-xs sm:text-sm font-bold border border-navy-logo/15 transition-all cursor-pointer">
+                    <span class="sm:hidden">Entrar</span><span class="hidden sm:inline">Iniciar sesión</span>
                 </button>
-                <button type="button" onclick="openAuthModal('register')" class="px-4 sm:px-5 py-2.5 rounded-full bg-navy-logo hover:bg-navy-soft text-white text-xs sm:text-sm font-semibold shadow-sm transition-all cursor-pointer">
+                <button type="button" onclick="openAuthModal('register')" class="whitespace-nowrap px-3.5 sm:px-5 py-2.5 rounded-full bg-navy-logo hover:bg-navy-soft text-white text-xs sm:text-sm font-semibold shadow-sm transition-all cursor-pointer">
                     Crear cuenta
                 </button>
             </div>
         </div>
         <!-- Menú para celular -->
-        <nav class="md:hidden no-scrollbar flex items-center gap-2 overflow-x-auto px-4 pb-3 -mt-1">
+        <nav class="lg:hidden no-scrollbar flex items-center gap-2 overflow-x-auto px-4 pb-3 -mt-1">
             ${NAV_LINKS.map(l => navLinkHtml(l, true)).join('')}
         </nav>
     </header>`;
@@ -373,7 +375,7 @@ function renderCookieUI() {
 
     document.body.insertAdjacentHTML('beforeend', `
     <!-- BANNER DE COOKIES (aparece hasta que eliges una opción) -->
-    <div id="cookie-banner" class="fixed bottom-0 inset-x-0 z-[60] p-3 sm:p-5" role="region" aria-label="Aviso de cookies">
+    <div id="cookie-banner" class="fixed bottom-0 inset-x-0 z-[45] p-3 sm:p-5" role="region" aria-label="Aviso de cookies">
         <div class="max-w-5xl mx-auto bg-white border-2 border-pastel-blue rounded-3xl shadow-2xl shadow-navy-logo/20 p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-6">
             <div class="flex items-start gap-3.5 flex-1">
                 <div class="w-11 h-11 rounded-2xl bg-pastel-mamey-light text-navy-logo flex items-center justify-center shrink-0">
@@ -420,12 +422,16 @@ function renderModals() {
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-navy-logo mb-1.5">Correo electrónico</label>
-                    <input type="email" required placeholder="tu@correo.com" class="w-full px-4 py-3 rounded-xl bg-white border-2 border-pastel-blue/70 text-sm focus:outline-none focus:border-navy-logo">
+                    <input id="auth-email-input" type="email" required autocomplete="email" placeholder="tu@correo.com" class="w-full px-4 py-3 rounded-xl bg-white border-2 border-pastel-blue/70 text-sm focus:outline-none focus:border-navy-logo">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-navy-logo mb-1.5">Contraseña</label>
-                    <input type="password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-white border-2 border-pastel-blue/70 text-sm focus:outline-none focus:border-navy-logo">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label class="block text-xs font-bold text-navy-logo">Contraseña</label>
+                        <button type="button" id="auth-forgot-btn" onclick="cloudForgotPassword()" class="text-[11px] font-semibold text-navy-logo underline cursor-pointer">¿Olvidaste tu contraseña?</button>
+                    </div>
+                    <input id="auth-password-input" type="password" required minlength="8" autocomplete="current-password" placeholder="Mínimo 8 caracteres" class="w-full px-4 py-3 rounded-xl bg-white border-2 border-pastel-blue/70 text-sm focus:outline-none focus:border-navy-logo">
                 </div>
+                <p id="auth-message" class="hidden text-xs font-semibold rounded-xl px-3.5 py-2.5" role="alert"></p>
                 <!-- Aceptación de términos (solo al crear cuenta) -->
                 <label id="auth-terms-field" class="hidden items-start gap-2.5 text-xs text-muted-slate leading-relaxed cursor-pointer">
                     <input id="auth-terms-input" type="checkbox" class="mt-0.5 w-4 h-4 shrink-0 accent-[#0E233A] cursor-pointer">
@@ -759,19 +765,25 @@ function randomizeOutfit() {
     showToast('¡Nueva combinación generada!');
 }
 
-function saveCurrentOutfit() {
+async function saveCurrentOutfit() {
     const nameInput = document.getElementById('outfit-name-input');
     const typed = nameInput ? nameInput.value.trim() : '';
-    const outfit = {
+    let outfit = {
         id: Date.now(),
-        title: typed || `Look Combinado #${savedOutfits.length + 1}`,
+        title: (typed || `Look Combinado #${savedOutfits.length + 1}`).slice(0, 60),
         top: wardrobeData.top[currentIndex('top')].id,
         bottom: wardrobeData.bottom[currentIndex('bottom')].id,
         shoes: wardrobeData.shoes[currentIndex('shoes')].id,
         createdAt: new Date().toISOString().slice(0, 10)
     };
-    savedOutfits.unshift(outfit);
-    if (!saveOutfits()) { savedOutfits.shift(); return; }
+    if (isCloud()) {
+        outfit = await cloudAddOutfit(outfit);
+        if (!outfit) return;
+        savedOutfits.unshift(outfit);
+    } else {
+        savedOutfits.unshift(outfit);
+        if (!saveOutfits()) { savedOutfits.shift(); return; }
+    }
     if (nameInput) nameInput.value = '';
     updatePortfolioCounter();
     const banner = document.getElementById('saved-outfit-banner');
@@ -781,9 +793,9 @@ function saveCurrentOutfit() {
 
 // Si la URL trae ?outfit=ID (desde favoritos), carga ese look en el combinador
 function loadOutfitFromUrl() {
-    const id = Number(new URLSearchParams(window.location.search).get('outfit'));
+    const id = new URLSearchParams(window.location.search).get('outfit');
     if (!id) return;
-    const found = savedOutfits.find(o => o.id === id);
+    const found = savedOutfits.find(o => String(o.id) === id);
     if (!found) return;
     CATEGORIES.forEach(cat => { currentOutfit[cat] = found[cat]; });
     saveCurrent();
@@ -846,7 +858,7 @@ function renderFavorites() {
             </div>
             <div class="flex items-start justify-between gap-2 mb-1">
                 <h3 class="font-serif text-2xl font-bold text-navy-logo leading-tight">${escapeHtml(outfit.title)}</h3>
-                <button type="button" onclick="renameOutfit(${outfit.id})" class="shrink-0 p-1.5 rounded-full hover:bg-pastel-blue/60 text-navy-logo transition-colors cursor-pointer" aria-label="Cambiar nombre">
+                <button type="button" onclick="renameOutfit('${outfit.id}')" class="shrink-0 p-1.5 rounded-full hover:bg-pastel-blue/60 text-navy-logo transition-colors cursor-pointer" aria-label="Cambiar nombre">
                     <i data-lucide="pencil" class="w-4 h-4"></i>
                 </button>
             </div>
@@ -856,7 +868,7 @@ function renderFavorites() {
                 <a href="combinador.html?outfit=${outfit.id}" class="flex-1 text-center px-4 py-2.5 rounded-full bg-navy-logo hover:bg-navy-soft text-white text-xs font-semibold transition-colors inline-flex items-center justify-center gap-1.5">
                     <i data-lucide="layers" class="w-3.5 h-3.5"></i> Probar en el combinador
                 </a>
-                <button type="button" onclick="deleteSavedOutfit(${outfit.id})" class="p-2.5 rounded-full bg-pastel-mamey-light hover:bg-red-100 text-navy-logo hover:text-red-700 transition-colors cursor-pointer" aria-label="Eliminar look">
+                <button type="button" onclick="deleteSavedOutfit('${outfit.id}')" class="p-2.5 rounded-full bg-pastel-mamey-light hover:bg-red-100 text-navy-logo hover:text-red-700 transition-colors cursor-pointer" aria-label="Eliminar look">
                     <i data-lucide="trash-2" class="w-4 h-4"></i>
                 </button>
             </div>
@@ -866,21 +878,24 @@ function renderFavorites() {
     refreshIcons();
 }
 
-function renameOutfit(id) {
-    const outfit = savedOutfits.find(o => o.id === id);
+async function renameOutfit(id) {
+    const outfit = savedOutfits.find(o => String(o.id) === String(id));
     if (!outfit) return;
     const name = prompt('Nuevo nombre para este outfit:', outfit.title);
     if (name === null || !name.trim()) return;
-    outfit.title = name.trim().slice(0, 50);
+    const title = name.trim().slice(0, 60);
+    if (isCloud() && !(await cloudRenameOutfit(outfit.id, title))) return;
+    outfit.title = title;
     saveOutfits();
     renderFavorites();
     showToast('Nombre actualizado');
 }
 
-function deleteSavedOutfit(id) {
-    const outfit = savedOutfits.find(o => o.id === id);
+async function deleteSavedOutfit(id) {
+    const outfit = savedOutfits.find(o => String(o.id) === String(id));
     if (!outfit || !confirm(`¿Eliminar "${outfit.title}" de tus favoritos?`)) return;
-    savedOutfits = savedOutfits.filter(o => o.id !== id);
+    if (isCloud() && !(await cloudDeleteOutfit(outfit.id))) return;
+    savedOutfits = savedOutfits.filter(o => o !== outfit);
     saveOutfits();
     updatePortfolioCounter();
     renderFavorites();
@@ -930,11 +945,11 @@ function previewUploadedFile(event) {
     event.target.value = '';
 }
 
-function handleGarmentUpload(event) {
+async function handleGarmentUpload(event) {
     event.preventDefault();
     const nameInput = document.getElementById('garment-name-input');
     const cat = document.getElementById('garment-category-input').value;
-    const name = nameInput.value.trim() || 'Nueva Prenda';
+    const name = (nameInput.value.trim() || 'Nueva Prenda').slice(0, 60);
 
     const fallbackImages = {
         top: 'https://images.unsplash.com/photo-1564257631407-4deb1f99d992?auto=format&fit=crop&w=500&q=80',
@@ -942,9 +957,18 @@ function handleGarmentUpload(event) {
         shoes: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=500&q=80'
     };
 
-    const garment = { id: `${cat[0]}${Date.now()}`, name, img: tempUploadedImage || fallbackImages[cat] };
-    wardrobeData[cat].unshift(garment);
-    if (!saveWardrobe()) { wardrobeData[cat].shift(); return; }
+    let garment = { id: `${cat[0]}${Date.now()}`, name, img: tempUploadedImage || fallbackImages[cat] };
+    if (isCloud()) {
+        const submit = event.submitter;
+        if (submit) submit.disabled = true;
+        garment = await cloudAddGarment(cat, garment);
+        if (submit) submit.disabled = false;
+        if (!garment) return;
+        wardrobeData[cat].unshift(garment);
+    } else {
+        wardrobeData[cat].unshift(garment);
+        if (!saveWardrobe()) { wardrobeData[cat].shift(); return; }
+    }
 
     currentOutfit[cat] = garment.id;
     saveCurrent();
@@ -964,7 +988,7 @@ function handleGarmentUpload(event) {
 }
 
 // ---------------------------------------------------------------------
-// INICIO DE SESIÓN / CREAR CUENTA (demostración, aún sin cuentas reales)
+// INICIO DE SESIÓN / CREAR CUENTA (las cuentas reales están en js/cloud.js)
 // ---------------------------------------------------------------------
 function openAuthModal(mode = 'login') {
     switchAuthMode(mode);
@@ -983,6 +1007,10 @@ function switchAuthMode(mode) {
     terms.classList.toggle('flex', isRegister);
     document.getElementById('auth-terms-input').required = isRegister;
     document.getElementById('auth-login-legal').classList.toggle('hidden', isRegister);
+    document.getElementById('auth-forgot-btn').classList.toggle('hidden', isRegister);
+    document.getElementById('auth-password-input').autocomplete = isRegister ? 'new-password' : 'current-password';
+    document.getElementById('auth-modal').dataset.mode = isRegister ? 'register' : 'login';
+    showAuthMessage('');
     document.getElementById('auth-modal-title').textContent = isRegister ? 'Crea tu cuenta en CLOSET' : 'Bienvenida de nuevo';
     document.getElementById('auth-modal-subtitle').textContent = isRegister ? 'Comienza a digitalizar tus prendas y looks hoy.' : 'Ingresa a tu guardarropa digital personal.';
     document.getElementById('auth-submit-btn').textContent = isRegister ? 'Crear mi clóset' : 'Entrar a mi clóset';
@@ -994,8 +1022,16 @@ function switchAuthMode(mode) {
 
 function handleAuthSubmit(event) {
     event.preventDefault();
-    closeAuthModal();
-    showToast('¡Bienvenida a tu guardarropa CLOSET!');
+    if (window.cloudAuthSubmit) cloudAuthSubmit(event);
+    else showAuthMessage('No pudimos conectar con el servidor. Revisa tu internet y recarga la página.', 'error');
+}
+
+function showAuthMessage(text, type = 'error') {
+    const box = document.getElementById('auth-message');
+    if (!box) return;
+    box.textContent = text;
+    box.className = `text-xs font-semibold rounded-xl px-3.5 py-2.5 ${type === 'error' ? 'bg-red-50 text-red-700 border border-red-200' : 'bg-pastel-blue/60 text-navy-logo'}`;
+    box.classList.toggle('hidden', !text);
 }
 
 // ---------------------------------------------------------------------
@@ -1020,6 +1056,7 @@ function showToast(message) {
 // ARRANQUE
 // ---------------------------------------------------------------------
 renderSiteHeader();
+window.addEventListener("load", scrollMobileNavToActive);
 renderSiteFooter();
 renderModals();
 renderCookieUI();
@@ -1031,3 +1068,11 @@ updateCombinadorUI();
 updatePortfolioCounter();
 renderFavorites();
 refreshIcons();
+
+// En celular el menú se desliza de lado: centra la página en la que estás
+function scrollMobileNavToActive() {
+    const nav = document.querySelector('header nav.no-scrollbar');
+    const active = nav && nav.querySelector('[aria-current="page"]');
+    if (!active) return;
+    nav.scrollLeft = active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2;
+}

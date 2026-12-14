@@ -64,14 +64,16 @@
             <p>Si no deseas que tus datos se usen para finalidades secundarias, puedes rechazar las cookies analíticas desde <button type="button" onclick="openCookieSettings()" class="underline font-semibold text-navy-logo cursor-pointer">Configurar cookies</button> o escribirnos a <a data-legal="email" data-legal-mailto></a>. Negarte no afectará tu uso del servicio.</p>
 
             <h2>4. Dónde se almacenan tus datos</h2>
-            <p>Actualmente tu clóset, tus prendas y tus outfits favoritos se guardan en el <strong>almacenamiento local de tu propio navegador</strong> y no se envían a nuestros servidores. Si borras los datos de navegación o usas otro dispositivo, esa información no estará disponible. Cuando ofrezcamos sincronización en la nube, actualizaremos este aviso.</p>
+            <p><strong>Si tienes cuenta e iniciaste sesión</strong>, tus datos de cuenta, tus prendas, tus fotografías y tus outfits favoritos se guardan en la base de datos de nuestro proveedor <strong>Supabase</strong>, en servidores ubicados en los Estados Unidos. Las fotografías se guardan en un espacio privado: solo tú puedes verlas, mediante enlaces temporales que caducan. Cada cuenta solo puede consultar su propia información.</p>
+            <p><strong>Si usas CLOSET sin cuenta (modo invitado)</strong>, tu clóset se guarda únicamente en el almacenamiento local de tu navegador y no se envía a nuestros servidores. La primera vez que creas tu cuenta e inicias sesión en ese navegador, copiamos ese clóset a tu cuenta para que no lo pierdas.</p>
 
             <h2>5. Transferencias y proveedores</h2>
             <p>No vendemos ni rentamos tus datos personales. Para operar el sitio nos apoyamos en proveedores (encargados) que tratan datos únicamente por nuestra cuenta y conforme a nuestras instrucciones, algunos ubicados fuera de México:</p>
             <ul>
                 <li><strong>Alojamiento web</strong> (servidor donde se publica el sitio), que puede registrar tu dirección IP por seguridad.</li>
                 <li><strong>Google Fonts</strong> (tipografías), <strong>unpkg</strong> y <strong>Tailwind CDN</strong> (bibliotecas del sitio), y <strong>Unsplash</strong> (fotografías de ejemplo), que reciben tu dirección IP al cargar sus archivos.</li>
-                <li><strong>Proveedor de autenticación y base de datos</strong>, cuando se habilite el almacenamiento de cuentas.</li>
+                <li><strong>Supabase</strong> (autenticación, base de datos y almacenamiento de fotografías, con servidores en los Estados Unidos), que trata tus datos de cuenta y tu contenido únicamente para prestarnos el servicio, y envía los correos de confirmación y de recuperación de contraseña.</li>
+                <li><strong>jsDelivr</strong> (biblioteca de conexión con Supabase), que recibe tu dirección IP al cargar sus archivos.</li>
             </ul>
             <p>Solo transferiremos tus datos a terceros sin tu consentimiento en los casos previstos por la ley, por ejemplo, cuando lo requiera una autoridad competente.</p>
 
@@ -86,7 +88,7 @@
             <p>Te responderemos en un plazo máximo de <strong>20 días hábiles</strong> contados desde la recepción de tu solicitud y, si resulta procedente, la haremos efectiva dentro de los 15 días hábiles siguientes.</p>
 
             <h2>7. Revocación del consentimiento y limitación del uso</h2>
-            <p>Puedes revocar en cualquier momento el consentimiento que nos hayas otorgado, o limitar el uso y divulgación de tus datos, escribiendo a <a data-legal="email" data-legal-mailto></a>. Ten en cuenta que, para ciertas finalidades primarias, la revocación puede implicar que no podamos seguir prestándote el servicio. También puedes eliminar en cualquier momento las prendas y outfits guardados en tu dispositivo.</p>
+            <p>Puedes revocar en cualquier momento el consentimiento que nos hayas otorgado, o limitar el uso y divulgación de tus datos, escribiendo a <a data-legal="email" data-legal-mailto></a>. Ten en cuenta que, para ciertas finalidades primarias, la revocación puede implicar que no podamos seguir prestándote el servicio. También puedes eliminar en cualquier momento tus outfits desde “Mis favoritos”. Para eliminar tu cuenta y toda tu información (incluidas tus fotografías), escríbenos a <a data-legal="email" data-legal-mailto></a> desde el correo de tu cuenta y la borraremos de forma definitiva.</p>
 
             <h2>8. Cookies y tecnologías similares</h2>
             <p>Usamos cookies y almacenamiento local necesarios para el funcionamiento del sitio y, solo con tu permiso, cookies analíticas. Encontrarás el detalle y la forma de desactivarlas en nuestra <a href="cookies.html">Política de Cookies</a>.</p>
@@ -110,5 +112,8 @@
     <div id="site-footer"></div>
 
     <script src="js/closet.js"></script>
+    <!-- Cuentas reales y guardado en la nube (Supabase) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
+    <script src="js/cloud.js"></script>
 </body>
 </html>

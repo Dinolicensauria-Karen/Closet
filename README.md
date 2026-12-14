@@ -14,6 +14,7 @@ sitio/            ← todo lo que se publica en internet
   cookies.html      Política de Cookies
   404.html          Página de "no encontrado"
   js/closet.js      Funcionamiento compartido (menú, ventanas, datos legales)
+  js/cloud.js       Cuentas reales y guardado en la nube (Supabase)
   css/closet.css    Estilos compartidos
 .github/workflows/publicar-pagina.yml   Publica la carpeta sitio en GitHub Pages
 ```
